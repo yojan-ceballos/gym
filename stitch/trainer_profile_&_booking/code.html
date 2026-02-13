@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trainer Profile &amp; Booking - FitMarket</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ec5b",
+              "primary-hover": "#0fb946",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102216",
+              "surface-dark": "#162d1e", // Slightly lighter than background-dark for cards
+              "surface-light": "#ffffff",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetic in dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #102216; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a29; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #13ec5b; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-display transition-colors duration-200 min-h-screen flex flex-col">
+<!-- Navigation -->
+<nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-white/10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16 items-center">
+<div class="flex items-center gap-2">
+<span class="material-icons text-primary text-3xl">fitness_center</span>
+<span class="text-xl font-bold tracking-tight">FitMarket</span>
+</div>
+<div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Find a Trainer</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">Meal Plans</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+<span class="material-icons">notifications_none</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-gradient-to-tr from-primary to-blue-500 overflow-hidden" data-alt="User avatar gradient">
+<!-- Avatar Placeholder -->
+</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 w-full">
+<!-- Breadcrumb -->
+<div class="text-sm text-gray-500 dark:text-gray-400 mb-6 flex items-center gap-2">
+<a class="hover:text-primary" href="#">Trainers</a>
+<span class="material-icons text-[14px]">chevron_right</span>
+<span class="text-gray-900 dark:text-white font-medium">Carlos Rodriguez</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
+<!-- LEFT COLUMN: Profile & Content (65% width approx -> col-span-8) -->
+<div class="lg:col-span-7 xl:col-span-8 space-y-8">
+<!-- Hero / Header Card -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-white/5">
+<div class="flex flex-col md:flex-row gap-6 items-start">
+<div class="relative group">
+<div class="w-32 h-32 md:w-40 md:h-40 rounded-xl overflow-hidden shadow-lg ring-2 ring-primary/20">
+<img alt="Carlos Rodriguez trainer portrait" class="w-full h-full object-cover" data-alt="Athletic male trainer smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc7f819_MjnDb8WmxRue8pfw6i3uKmBz33rDZuGN-xeJcxpcGVRFGmS0-kHuNv41m5f7tKVUjoB6ZHyH8ERSVBjKRS6LAWGrZ5EdUXzz9m138F-1CPCLrEQnt6N6xEycNaNc2OQbTbKMrejbBT_gHhZt44RL530AeAkUmN5WXm-GixA7umJ3Q6Ys7-xKFhxus-mhe-plLygWWym1SS0H2S2ndgkJaUDYiiGqMtcK-_k9frY-q_MptA09zjQ_XdwWKiZXMlJgJBUTVB"/>
+</div>
+<div class="absolute -bottom-3 -right-3 bg-primary text-background-dark font-bold text-xs px-2 py-1 rounded-full shadow-md flex items-center gap-1">
+<span class="material-icons text-sm">verified</span> Verified
+                            </div>
+</div>
+<div class="flex-1">
+<div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+<div>
+<h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-1">Carlos Rodriguez</h1>
+<p class="text-primary font-medium text-lg mb-3">Elite Performance Coach</p>
+<div class="flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-300">
+<div class="flex items-center gap-1 bg-background-light dark:bg-background-dark px-3 py-1 rounded-full">
+<span class="material-icons text-yellow-400 text-sm">star</span>
+<span class="font-bold">4.9</span>
+<span class="text-gray-500 dark:text-gray-500">(150+ Reviews)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-sm">location_on</span>
+<span>Bogotá, Colombia</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-sm">fitness_center</span>
+<span>500+ Sessions</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition text-gray-600 dark:text-gray-300">
+<span class="material-icons">share</span>
+</button>
+<button class="p-2 rounded-lg bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition text-gray-600 dark:text-gray-300">
+<span class="material-icons">favorite_border</span>
+</button>
+</div>
+</div>
+<div class="mt-6 flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">Hypertrophy</span>
+<span class="px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">HIIT</span>
+<span class="px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">Nutrition</span>
+<span class="px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">Rehab</span>
+</div>
+</div>
+</div>
+</div>
+<!-- About / Bio -->
+<div class="space-y-4">
+<h2 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                        About Carlos
+                    </h2>
+<div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-gray-100 dark:border-white/5 text-gray-600 dark:text-gray-300 leading-relaxed">
+<p class="mb-4">
+                            Hi, I'm Carlos! Certified in functional movement and sports nutrition, I help busy professionals reclaim their energy and build a sustainable physique without spending hours in the gym. My approach combines science-based training with practical lifestyle adjustments.
+                        </p>
+<p>
+                            With over 8 years of experience coaching elite athletes and executives, I understand the unique challenges of maintaining fitness while managing a demanding career. Let's build a roadmap to your best self.
+                        </p>
+</div>
+</div>
+<!-- Certifications Strip -->
+<div class="space-y-4">
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Certifications</h2>
+<div class="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+<!-- Cert 1 -->
+<div class="flex-shrink-0 w-48 bg-white dark:bg-surface-dark p-4 rounded-xl border border-gray-100 dark:border-white/5 flex flex-col items-center text-center gap-3 hover:border-primary/50 transition-colors group cursor-default">
+<div class="w-12 h-12 bg-gray-100 dark:bg-white/5 rounded-full flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-icons">verified_user</span>
+</div>
+<div>
+<h3 class="font-bold text-sm dark:text-white">NASM CPT</h3>
+<p class="text-xs text-gray-500">Certified Personal Trainer</p>
+</div>
+</div>
+<!-- Cert 2 -->
+<div class="flex-shrink-0 w-48 bg-white dark:bg-surface-dark p-4 rounded-xl border border-gray-100 dark:border-white/5 flex flex-col items-center text-center gap-3 hover:border-primary/50 transition-colors group cursor-default">
+<div class="w-12 h-12 bg-gray-100 dark:bg-white/5 rounded-full flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-icons">school</span>
+</div>
+<div>
+<h3 class="font-bold text-sm dark:text-white">ISSN Sports Nutrition</h3>
+<p class="text-xs text-gray-500">Specialist</p>
+</div>
+</div>
+<!-- Cert 3 -->
+<div class="flex-shrink-0 w-48 bg-white dark:bg-surface-dark p-4 rounded-xl border border-gray-100 dark:border-white/5 flex flex-col items-center text-center gap-3 hover:border-primary/50 transition-colors group cursor-default">
+<div class="w-12 h-12 bg-gray-100 dark:bg-white/5 rounded-full flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-icons">monitor_heart</span>
+</div>
+<div>
+<h3 class="font-bold text-sm dark:text-white">FMS Level 2</h3>
+<p class="text-xs text-gray-500">Functional Movement</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Cross Sell -->
+<div class="bg-gradient-to-r from-surface-dark to-background-dark border border-primary/20 rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl"></div>
+<div class="flex items-center justify-between relative z-10">
+<div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1">FitMarket Shop</p>
+<h3 class="text-lg font-bold text-white mb-1">Recommended Supplements</h3>
+<p class="text-sm text-gray-400">Carlos recommends this stack for muscle recovery.</p>
+</div>
+<a class="flex items-center gap-2 text-sm font-semibold bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg transition-colors border border-white/10" href="#">
+                            Shop Now <span class="material-icons text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Reviews -->
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Client Reviews</h2>
+<a class="text-primary text-sm font-medium hover:underline" href="#">View all</a>
+</div>
+<div class="grid gap-6">
+<!-- Review Card 1 -->
+<div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-gray-100 dark:border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<img alt="Reviewer Sarah" class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of Sarah" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsjjB5V5jr4X9QqvMql2wGUbz28fIkWgCr_HeVHuMACQUmMO0adrK4mrfJvPVBb2Z4w70i9PwdkXYJHr-PUJ_JMdTmLNqFi6cEs6Deqn3V6jmdVk0TguCY-zZCaov3SJDPcwJxl6KESQx6WKS3cRH68yqBDxxsoRVkOH3DN3AZF9gxP7x1v9j5p54wI_C_sYgL5x8IYBRVZSl5-DGUbU0eyW7K3MhCRBIINnkU5gfOnhu38z6fIt5PJTi0xW7noxfTY1IU6MR9HqDS"/>
+<div>
+<h4 class="font-bold text-sm dark:text-white">Sarah Jenkins</h4>
+<p class="text-xs text-gray-500">Member since 2021</p>
+</div>
+</div>
+<span class="text-xs text-gray-500">2 days ago</span>
+</div>
+<div class="flex text-yellow-400 text-sm mb-2">
+<span class="material-icons text-base">star</span>
+<span class="material-icons text-base">star</span>
+<span class="material-icons text-base">star</span>
+<span class="material-icons text-base">star</span>
+<span class="material-icons text-base">star</span>
+</div>
+<p class="text-gray-600 dark:text-gray-300 text-sm">Carlos is amazing! His meal analysis really opened my eyes to what I was missing. The workouts are tough but adaptable.</p>
+</div>
+<!-- Review Card 2 -->
+<div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-gray-100 dark:border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<img alt="Reviewer Mike" class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of Mike" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuSs15cdkSt-FNBKS3oKLRYmDGBhniHUevtu8erUrObiyQf5uPUXDW4q0sZ6m8rZiB29hiHQInv3Q6h8UANR8ygEd9nJ2ghbH7TdBADosmsFySU0lzeT99FSTkMxp4KDgqcPGXRsFMBq9ZRflhREC4KFaw7GZmNfblUEIh1QqZUUl7q3zusxLLYEVsvL4scmzjeCovLrwyiUFH2lGniJZjkTaNADYptIZ9KCzGrkZMY4JeK1MdHeix7yYOXjr7AsD8CIvlKNLH6h9P"/>
+<div>
+<h4 class="font-bold text-sm dark:text-white">Mike T.</h4>
+<p class="text-xs text-gray-500">Member since 2023</p>
+</div>
+</div>
+<span class="text-xs text-gray-500">1 week ago</span>
+</div>
+<div class="flex text-yellow-400 text-sm mb-2">
+<span class="material-icons text-base">star</span>
+<span class="material-icons text-base">star</span>
+<span class="material-icons text-base">star</span>
+<span class="material-icons text-base">star</span>
+<span class="material-icons text-base text-gray-600">star</span>
+</div>
+<p class="text-gray-600 dark:text-gray-300 text-sm">Great sessions. Highly recommend for anyone looking to fix their posture and core strength.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Sticky Booking Widget (35% width approx -> col-span-4) -->
+<div class="lg:col-span-5 xl:col-span-4">
+<div class="sticky top-24 space-y-4">
+<!-- Booking Card -->
+<div class="bg-white dark:bg-surface-dark rounded-xl border border-gray-100 dark:border-white/10 shadow-xl overflow-hidden">
+<!-- Header -->
+<div class="p-5 border-b border-gray-100 dark:border-white/5 bg-gray-50 dark:bg-white/5">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Agenda tu sesión</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1 flex items-center gap-1">
+<span class="material-icons text-sm">public</span>
+                                America/Bogota (GMT-5)
+                            </p>
+</div>
+<div class="p-5 space-y-6">
+<!-- Mini Calendar (Abstracted) -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-semibold dark:text-white">October 2023</span>
+<div class="flex gap-1">
+<button class="p-1 hover:bg-gray-100 dark:hover:bg-white/10 rounded"><span class="material-icons text-sm">chevron_left</span></button>
+<button class="p-1 hover:bg-gray-100 dark:hover:bg-white/10 rounded"><span class="material-icons text-sm">chevron_right</span></button>
+</div>
+</div>
+<!-- Days Header -->
+<div class="grid grid-cols-7 text-center text-xs text-gray-400 mb-2 font-medium">
+<span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+</div>
+<!-- Days Grid -->
+<div class="grid grid-cols-7 gap-1 text-center text-sm">
+<span class="p-2 text-gray-600">28</span>
+<span class="p-2 text-gray-600">29</span>
+<span class="p-2 text-gray-600">30</span>
+<button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 dark:text-gray-300 transition-colors">1</button>
+<button class="p-2 rounded-lg bg-primary text-background-dark font-bold shadow-lg shadow-primary/20">2</button>
+<button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 dark:text-gray-300 transition-colors">3</button>
+<button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 dark:text-gray-300 transition-colors">4</button>
+<!-- Next row snippet -->
+<button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 dark:text-gray-300 transition-colors">5</button>
+<button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 dark:text-gray-300 transition-colors">6</button>
+<button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 dark:text-gray-300 transition-colors">7</button>
+<button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 dark:text-gray-300 transition-colors">8</button>
+<button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 dark:text-gray-300 transition-colors">9</button>
+<span class="p-2 text-gray-600">10</span>
+<span class="p-2 text-gray-600">11</span>
+</div>
+</div>
+<!-- Time Slots -->
+<div>
+<label class="block text-xs font-semibold uppercase text-gray-500 mb-3 tracking-wider">Available Slots (Oct 2)</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2 px-1 text-xs font-medium rounded border border-gray-200 dark:border-white/10 dark:text-gray-300 hover:border-primary hover:text-primary dark:hover:text-primary transition-all">07:00 AM</button>
+<button class="py-2 px-1 text-xs font-medium rounded bg-primary/20 border border-primary text-primary transition-all">08:30 AM</button>
+<button class="py-2 px-1 text-xs font-medium rounded border border-gray-200 dark:border-white/10 dark:text-gray-300 hover:border-primary hover:text-primary dark:hover:text-primary transition-all">10:00 AM</button>
+<button class="py-2 px-1 text-xs font-medium rounded border border-gray-200 dark:border-white/10 dark:text-gray-300 hover:border-primary hover:text-primary dark:hover:text-primary transition-all">02:00 PM</button>
+<button class="py-2 px-1 text-xs font-medium rounded border border-gray-200 dark:border-white/10 dark:text-gray-300 hover:border-primary hover:text-primary dark:hover:text-primary transition-all">04:30 PM</button>
+<button class="py-2 px-1 text-xs font-medium rounded border border-gray-200 dark:border-white/10 text-gray-400 cursor-not-allowed line-through opacity-50">06:00 PM</button>
+</div>
+</div>
+<!-- Price & CTA -->
+<div class="pt-4 border-t border-gray-100 dark:border-white/5">
+<div class="flex justify-between items-end mb-4">
+<span class="text-sm text-gray-500 dark:text-gray-400">Total Price</span>
+<span class="text-2xl font-bold text-gray-900 dark:text-white">$45.00</span>
+</div>
+<button class="w-full bg-primary hover:bg-primary-hover text-background-dark font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-primary/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                                    Book Session
+                                    <span class="material-icons text-sm">arrow_forward</span>
+</button>
+<p class="text-xs text-center text-gray-500 mt-3 flex justify-center items-center gap-1">
+<span class="material-icons text-xs">lock</span>
+                                    Secure payment powered by FitMarket
+                                </p>
+</div>
+<!-- Policies Accordion -->
+<div class="pt-2">
+<details class="group">
+<summary class="flex justify-between items-center font-medium cursor-pointer list-none text-xs text-gray-500 hover:text-primary transition-colors">
+<span>Cancellation Policy</span>
+<span class="transition group-open:rotate-180">
+<span class="material-icons text-sm">expand_more</span>
+</span>
+</summary>
+<div class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                        Cancel up to 24h before for a full refund. Less than 24h notice results in a 50% fee. No-shows are charged in full.
+                                    </div>
+</details>
+</div>
+</div>
+</div>
+<!-- Safety/Trust Badge -->
+<div class="bg-background-dark/50 dark:bg-white/5 p-4 rounded-lg flex gap-3 items-center border border-white/5">
+<div class="bg-blue-500/10 p-2 rounded-full text-blue-500">
+<span class="material-icons text-lg">verified</span>
+</div>
+<div>
+<p class="text-xs font-bold text-white">Verified Trainer</p>
+<p class="text-[10px] text-gray-400">Background checked &amp; Certified</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-surface-dark border-t border-gray-200 dark:border-white/5 mt-12 py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-icons text-primary text-2xl">fitness_center</span>
+<span class="text-lg font-bold tracking-tight">FitMarket</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400">
+                        The complete ecosystem for your fitness journey. Train, shop, and eat smarter.
+                    </p>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white mb-4">Platform</h4>
+<ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+<li><a class="hover:text-primary" href="#">Find Trainers</a></li>
+<li><a class="hover:text-primary" href="#">Meal Analysis AI</a></li>
+<li><a class="hover:text-primary" href="#">Shop Equipment</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white mb-4">Support</h4>
+<ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+<li><a class="hover:text-primary" href="#">Help Center</a></li>
+<li><a class="hover:text-primary" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white mb-4">Newsletter</h4>
+<form class="flex flex-col gap-2">
+<input class="bg-gray-100 dark:bg-white/5 border border-transparent focus:border-primary focus:ring-0 rounded-lg text-sm px-4 py-2 text-gray-900 dark:text-white placeholder-gray-500" placeholder="Enter your email" type="email"/>
+<button class="bg-white/10 hover:bg-white/20 text-white text-sm font-medium py-2 rounded-lg transition-colors border border-white/10">Subscribe</button>
+</form>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-white/5 mt-12 pt-8 text-center text-xs text-gray-500 dark:text-gray-500">
+                © 2023 FitMarket Inc. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

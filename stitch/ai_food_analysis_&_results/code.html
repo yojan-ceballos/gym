@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitMarket - AI Food Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "primary-dark": "#0fb645",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "card-dark": "#162b1d",
+                        "card-lighter": "#1c3624",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #102216; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1c3624; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #13ec5b; 
+        }
+        
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #13ec5b;
+            box-shadow: 0 0 10px #13ec5b;
+            animation: scan 2s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-display min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-primary/20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<!-- Logo -->
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-background-dark font-bold text-lg">
+                        F
+                    </div>
+<span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">FitMarket</span>
+</div>
+<!-- Navigation -->
+<nav class="hidden md:flex space-x-8">
+<a class="text-sm font-medium text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-primary transition-colors" href="#">Entrenadores</a>
+<a class="text-sm font-medium text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-primary transition-colors" href="#">Tienda</a>
+<a class="text-sm font-medium text-primary border-b-2 border-primary pb-5 mt-5" href="#">AI Tracker</a>
+<a class="text-sm font-medium text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-primary transition-colors" href="#">Comunidad</a>
+</nav>
+<!-- Profile Actions -->
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-primary/10 text-slate-500 dark:text-slate-400">
+<span class="material-icons text-xl">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 dark:bg-card-lighter overflow-hidden border border-slate-300 dark:border-primary/30 relative cursor-pointer group">
+<img alt="User Profile Avatar" class="object-cover w-full h-full" data-alt="Portrait of a young woman looking confident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2nU5HkqyNmVhF3SrAilfmzsEKtQy31KwsJVPJfa9PKpqhtGeOpysuidfefiq2K97Dn7vemedO5GawQmPStwpWvZLRQ22rNQ_spcbUiGf7E-hkoBrjw0rslXYm9m3gaeJFAIOEFgntNbIZBpfEsPOS_066tvnjiCpmjsftL6JyxJteTQ5N_Ojn3S06FnMUgz6fzT-aBYX0RVrWVJIRHWfXeV5uhtFlZYin4lTx-LFPIzmCHm8fVSJyJZDxzVUJAJNGLMW5JzQOuPoF"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Capture/Preview -->
+<section class="lg:col-span-7 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Análisis de Plato</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Sube una foto o escanea para obtener tus macros.</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-card-lighter text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">
+<span class="material-icons">history</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-card-lighter text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">
+<span class="material-icons">help_outline</span>
+</button>
+</div>
+</div>
+<!-- Camera/Upload Zone -->
+<div class="relative w-full aspect-[4/3] bg-black rounded-2xl overflow-hidden shadow-2xl border border-slate-800 dark:border-primary/20 group">
+<!-- Background Image (Simulating Camera Feed) -->
+<div class="absolute inset-0 opacity-80 group-hover:opacity-60 transition-opacity duration-300">
+<img alt="Healthy meal bowl with chicken, avocado and quinoa" class="w-full h-full object-cover" data-alt="Top down view of a healthy poke bowl with greens and protein" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB11MZWBVK2JDRYhMB1_AfvsRlA60yWvgvfql4zOWbtXe55anc5oPt9eKe84C_FglFufcjlz4MVlyK__aXRRa9MlrYDckvV8KYFd5WxoT6vr2VLVSa0RNCfA6Qbem06PtKqDSSWIlWdpfDbcYCgzTQCnJgg894xfLgiEiam3W_5YECS25GozyrF7Ae4_sKIsceM0-qSqRYcAqwHOPFPP_ZzMgBc83Xvo0pEOlJvMZLPRgjQHH7bQ9WMnJQKomQG-Q7o8VcCVrC1enA4"/>
+</div>
+<!-- Scanning Animation Overlay -->
+<div class="absolute inset-0 pointer-events-none">
+<div class="scan-line z-10"></div>
+</div>
+<!-- Target Frame -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-64 h-64 border-2 border-white/50 rounded-xl relative flex items-center justify-center backdrop-blur-[1px]">
+<!-- Corner Markers -->
+<div class="absolute top-0 left-0 w-4 h-4 border-t-4 border-l-4 border-primary -mt-1 -ml-1 rounded-tl-lg"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-4 border-r-4 border-primary -mt-1 -mr-1 rounded-tr-lg"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-4 border-l-4 border-primary -mb-1 -ml-1 rounded-bl-lg"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-4 border-r-4 border-primary -mb-1 -mr-1 rounded-br-lg"></div>
+<p class="text-white font-medium text-sm bg-black/40 px-3 py-1 rounded-full backdrop-blur-md border border-white/10 shadow-lg">
+                            Alinea el plato
+                        </p>
+</div>
+</div>
+<!-- Floating Controls -->
+<div class="absolute bottom-6 w-full flex justify-center items-center gap-6 z-20">
+<button class="p-3 rounded-full bg-black/40 hover:bg-black/60 text-white backdrop-blur-md transition-all">
+<span class="material-icons">photo_library</span>
+</button>
+<button class="w-16 h-16 rounded-full bg-white border-4 border-primary/50 flex items-center justify-center shadow-[0_0_20px_rgba(19,236,91,0.4)] hover:scale-105 active:scale-95 transition-all">
+<div class="w-12 h-12 rounded-full bg-primary border-2 border-white"></div>
+</button>
+<button class="p-3 rounded-full bg-black/40 hover:bg-black/60 text-white backdrop-blur-md transition-all">
+<span class="material-icons">flash_on</span>
+</button>
+</div>
+</div>
+<!-- Recent Scans Mini-strip -->
+<div class="flex gap-4 overflow-x-auto pb-2">
+<div class="w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border-2 border-primary relative cursor-pointer">
+<img alt="Recent scan 1" class="w-full h-full object-cover opacity-80" data-alt="Small thumbnail of the healthy bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn-SghuQbVLOKDY_pxiSutSfD2y7uS0bqe5Eemq9o1SoAjCxH6uKsB8SPMfQ_vyJ5Lyv4QtsbarYDMmlBxIhQLLC_Xe8L5v6HNYZdtExjQWh9QtBtQabdsWDjJmLja3INEZiW6PCske4mgru1zFZRdZyoXDKKVU4OdPL-n0xnpr7LWNmseqlXf1uRZOyy8Z1OsxGGRiTCXJc1Ucms8KOW205dTHR0gK4qvaYPZaA5o9XS2oh0Rejrtm4v1VyvwZ3m9l2Ymm-6xPbJX"/>
+<div class="absolute inset-0 bg-primary/20 flex items-center justify-center">
+<span class="material-icons text-white text-sm">check</span>
+</div>
+</div>
+<div class="w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border border-slate-700 dark:border-primary/20 opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<img alt="Recent scan 2" class="w-full h-full object-cover" data-alt="Small thumbnail of a salad plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCidhTLtWukIN8ozQulvn9xseSUpN7J-PPtviZiJybhCsIEikqmPDWyXDYQngKWQvlBMoQJo70Ks2VTg09dWeh4Km0OefoDFD2vuJpBLUzLkDGn4yr1ASv86TGZIuX0ms2GwTvi3dc_PKigE0zJ3sPuyVaMvs9tmOT7JH19MC2AetLvphsS0oDT9hm4ykyPhJUhl9ABUhiGMdQIiaFLcTwbWtnGHmJ5Of10N9hAQYvEXxlxTEeUPQtxMT_OGcK_cvx2RwkQxYtf5aXe"/>
+</div>
+<div class="w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border border-slate-700 dark:border-primary/20 opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<img alt="Recent scan 3" class="w-full h-full object-cover" data-alt="Small thumbnail of green vegetables" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSfUSYJ4hzi98plCimZDaK0LzmCtx-Hq12znp60JymUX814YF1xK7X_MlI1PEqOPol5Rv2YPgx_QIKjQDlLmuADJvEro-gOZp7yrWlijEFTdZS0Y0GMf_MfozTQoeXLOM5bHQ1Lb_2n7D1GL2i9ve--llOSkIThTvedPy8zEg8KcGezSlvQ0qFl0wr2djHJnZoy_h6Kwzkkto7ZP3lGGiLEhth9ibdSTrvCyXdJ70TwBVC6EErXs9sKKVG2VSc0SHzhZRDYqGmRkG0"/>
+</div>
+</div>
+</section>
+<!-- Right Column: Results & Analysis -->
+<section class="lg:col-span-5 flex flex-col gap-6">
+<!-- Result Card -->
+<div class="bg-white dark:bg-card-dark rounded-xl shadow-lg border border-slate-200 dark:border-primary/10 overflow-hidden flex flex-col h-full">
+<!-- Status Header -->
+<div class="px-6 py-4 border-b border-slate-100 dark:border-white/5 flex justify-between items-center bg-slate-50 dark:bg-card-lighter/50">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Análisis Completado</span>
+</div>
+<span class="text-xs font-mono text-slate-400">ID: #AI-9923</span>
+</div>
+<div class="p-6 flex-grow flex flex-col gap-6">
+<!-- Confidence Score -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Confianza del AI</span>
+<span class="font-bold text-primary">85%</span>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%] rounded-full shadow-[0_0_10px_#13ec5b]"></div>
+</div>
+</div>
+<!-- Detected Items List -->
+<div class="space-y-4">
+<h3 class="text-xs uppercase tracking-wider text-slate-400 font-bold">Alimentos Detectados</h3>
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-card-lighter border border-slate-100 dark:border-white/5 hover:border-primary/30 transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-md bg-white dark:bg-white/10 flex items-center justify-center text-xl">🍗</div>
+<div>
+<p class="font-medium text-slate-800 dark:text-white text-sm">Pechuga de Pollo</p>
+<p class="text-xs text-primary">Alto en proteína</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-12 bg-transparent text-right font-mono text-sm border-b border-slate-300 dark:border-slate-600 focus:border-primary focus:ring-0 px-0 py-1 text-slate-800 dark:text-white" type="text" value="150"/>
+<span class="text-xs text-slate-400">g</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-card-lighter border border-slate-100 dark:border-white/5 hover:border-primary/30 transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-md bg-white dark:bg-white/10 flex items-center justify-center text-xl">🍚</div>
+<div>
+<p class="font-medium text-slate-800 dark:text-white text-sm">Arroz Integral</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Grano entero</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-12 bg-transparent text-right font-mono text-sm border-b border-slate-300 dark:border-slate-600 focus:border-primary focus:ring-0 px-0 py-1 text-slate-800 dark:text-white" type="text" value="200"/>
+<span class="text-xs text-slate-400">g</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-card-lighter border border-slate-100 dark:border-white/5 hover:border-primary/30 transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-md bg-white dark:bg-white/10 flex items-center justify-center text-xl">🥑</div>
+<div>
+<p class="font-medium text-slate-800 dark:text-white text-sm">Aguacate</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Grasa saludable</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-12 bg-transparent text-right font-mono text-sm border-b border-slate-300 dark:border-slate-600 focus:border-primary focus:ring-0 px-0 py-1 text-slate-800 dark:text-white" type="text" value="50"/>
+<span class="text-xs text-slate-400">g</span>
+</div>
+</div>
+</div>
+<!-- Add Item Button -->
+<button class="w-full py-2 border border-dashed border-slate-300 dark:border-slate-600 rounded-lg text-sm text-slate-500 dark:text-slate-400 hover:text-primary hover:border-primary hover:bg-primary/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-icons text-base">add</span> Añadir Ingrediente Manualmente
+                    </button>
+<!-- Divider -->
+<hr class="border-slate-100 dark:border-white/10 my-2"/>
+<!-- Macros Breakdown -->
+<div>
+<div class="flex justify-between items-end mb-4">
+<h3 class="text-xs uppercase tracking-wider text-slate-400 font-bold">Desglose de Macros</h3>
+<span class="text-2xl font-bold text-white">480 <span class="text-sm font-normal text-slate-400">kcal</span></span>
+</div>
+<div class="grid grid-cols-3 gap-3 text-center">
+<!-- Protein -->
+<div class="bg-primary/10 rounded-lg p-3 border border-primary/20">
+<div class="text-xs text-slate-400 mb-1">Proteína</div>
+<div class="text-lg font-bold text-primary">45g</div>
+<div class="w-full bg-slate-700 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[80%]"></div>
+</div>
+</div>
+<!-- Carbs -->
+<div class="bg-blue-500/10 rounded-lg p-3 border border-blue-500/20">
+<div class="text-xs text-slate-400 mb-1">Carbos</div>
+<div class="text-lg font-bold text-blue-400">50g</div>
+<div class="w-full bg-slate-700 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-blue-400 h-full w-[60%]"></div>
+</div>
+</div>
+<!-- Fats -->
+<div class="bg-orange-500/10 rounded-lg p-3 border border-orange-500/20">
+<div class="text-xs text-slate-400 mb-1">Grasas</div>
+<div class="text-lg font-bold text-orange-400">8g</div>
+<div class="w-full bg-slate-700 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-orange-400 h-full w-[25%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-6 bg-slate-50 dark:bg-card-lighter/30 border-t border-slate-100 dark:border-white/5 flex gap-3">
+<button class="flex-1 py-3 px-4 rounded-lg bg-transparent border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-icons text-sm">edit</span> Corregir
+                    </button>
+<button class="flex-[2] py-3 px-4 rounded-lg bg-primary text-background-dark font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-icons text-sm">save</span> Guardar Comida
+                    </button>
+</div>
+</div>
+</section>
+</main>
+</body></html>

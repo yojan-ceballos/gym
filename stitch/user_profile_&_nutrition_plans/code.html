@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitMarket - Perfil y Planes</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts and Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-dark": "#162e1e",
+                        "surface-card": "#1c3825",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #102216; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1c3825; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2a5236; 
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(19, 236, 91, 0.3);
+        }
+        .ring-glow {
+            filter: drop-shadow(0 0 4px rgba(19, 236, 91, 0.4));
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 font-display antialiased min-h-screen flex flex-col selection:bg-primary selection:text-background-dark">
+<!-- Navbar -->
+<nav class="sticky top-0 z-40 w-full backdrop-blur flex-none transition-colors duration-500 lg:z-50 lg:border-b lg:border-primary/10 bg-background-light/95 dark:bg-background-dark/80 supports-backdrop-blur:bg-white/60">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons-round text-background-dark">fitness_center</span>
+</div>
+<span class="text-xl font-bold tracking-tight dark:text-white">FitMarket</span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-primary" href="#">Perfil</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Entrenamientos</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Tienda</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg hover:bg-surface-dark text-gray-400 hover:text-primary transition-colors relative">
+<span class="material-icons-round">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<img alt="Profile" class="h-9 w-9 rounded-lg object-cover ring-2 ring-primary/30" data-alt="Portrait of a woman smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtDNnBYWSk23T9HLeICSgY3G2otvPmhK4BDnecUXsV3D-ZEIP3EC4m2fmO3fHxnGPLuvRM0pGSGOHVz4-YBwUJUB5vb8auWTPlCLlyO9pe08O3ejBVuumSpIc5_WO8rsyCSYXXm2UjEKYnMFD5gt7iqgwaGK46sgj9XSJOKmG3JVmK9K7EkM4_Kg0Ky5exGv-iPNpS1xWpLD5Yszv5_a2qR4GSOMPObI6L3xpHm8Yjuo-EuoyIPEa_j_wO4ojGiAFYsr7lEjx6XAjA"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Header Profile Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+<!-- User Profile Card -->
+<div class="lg:col-span-4 bg-white dark:bg-surface-dark rounded-2xl p-6 shadow-lg border border-gray-100 dark:border-white/5 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-icons-round text-9xl text-primary transform rotate-12 translate-x-4 -translate-y-4">bolt</span>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="relative mb-4">
+<div class="w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-primary to-transparent">
+<img alt="User avatar" class="w-full h-full object-cover rounded-full border-4 border-background-dark" data-alt="Portrait of a young fit woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDneAJfm1h746ajhPV3HOhzCcA2toC1j6v9xpvQRGpW-jF3o7603z7qKkIDWa2qT8wuNOcG1FN63PAx7QW7XsmDhlhO-UDnAU1AmusN6G-n68EptsgOEx78HrahBo_LpeBYgG_bAdIoaUTBGSwGpPwx5Rynobbz4BIBfXLPnal5Kwwfns4l8tVVPxbbfilfk31xMk_UAPL1LiRvH0vB51UaAezwDfWG55liIhoqlegXnu-6hlqii2Np9nVN7MEgX9JLQPKUe_yarzVt"/>
+</div>
+<span class="absolute bottom-1 right-1 bg-primary text-background-dark text-xs font-bold px-2 py-0.5 rounded-full border-2 border-surface-dark">PRO</span>
+</div>
+<h2 class="text-2xl font-bold text-gray-900 dark:text-white">Alejandra Gomez</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Miembro desde 2023</p>
+<div class="grid grid-cols-3 gap-4 w-full border-t border-gray-200 dark:border-white/10 pt-6">
+<div class="flex flex-col">
+<span class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Racha</span>
+<span class="text-xl font-bold text-primary text-glow">14 días</span>
+</div>
+<div class="flex flex-col border-l border-r border-gray-200 dark:border-white/10">
+<span class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Peso</span>
+<span class="text-xl font-bold dark:text-white">62.5 kg</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nivel</span>
+<span class="text-xl font-bold dark:text-white">Inter.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Overview (Charts) -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Weight Progress -->
+<div class="bg-white dark:bg-surface-dark rounded-2xl p-6 shadow-lg border border-gray-100 dark:border-white/5 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-bold text-lg dark:text-white flex items-center gap-2">
+<span class="material-icons-round text-primary">show_chart</span>
+                            Progreso de Peso
+                        </h3>
+<span class="text-xs font-medium bg-primary/20 text-primary px-2 py-1 rounded">Últimos 30 días</span>
+</div>
+<!-- CSS-only simple chart visualization -->
+<div class="flex-grow flex items-end justify-between gap-2 h-32 mt-4 px-2">
+<!-- Bars -->
+<div class="w-full bg-primary/20 rounded-t-sm relative group h-[40%] hover:bg-primary transition-colors">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded pointer-events-none">64.2</div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm relative group h-[38%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-primary/30 rounded-t-sm relative group h-[45%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-primary/30 rounded-t-sm relative group h-[42%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-primary/40 rounded-t-sm relative group h-[35%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-primary/50 rounded-t-sm relative group h-[32%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-primary/60 rounded-t-sm relative group h-[30%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-primary rounded-t-sm relative group h-[28%] shadow-[0_0_15px_rgba(19,236,91,0.5)]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-background-dark font-bold text-xs px-2 py-1 rounded pointer-events-none">62.5</div>
+</div>
+</div>
+<div class="flex justify-between mt-2 text-xs text-gray-500">
+<span>1 Nov</span>
+<span>15 Nov</span>
+<span>Today</span>
+</div>
+</div>
+<!-- Macro Rings -->
+<div class="bg-white dark:bg-surface-dark rounded-2xl p-6 shadow-lg border border-gray-100 dark:border-white/5 flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-bold text-lg dark:text-white flex items-center gap-2">
+<span class="material-icons-round text-primary">pie_chart</span>
+                            Macros Diarios
+                        </h3>
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-icons-round text-sm">edit</span>
+</button>
+</div>
+<div class="flex items-center justify-center gap-6 h-full">
+<!-- Ring 1 -->
+<div class="relative w-20 h-20">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-white/10" cx="40" cy="40" fill="transparent" r="36" stroke="currentColor" stroke-width="6"></circle>
+<circle class="ring-glow" cx="40" cy="40" fill="transparent" r="36" stroke="#13ec5b" stroke-dasharray="226" stroke-dashoffset="45" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xs font-bold text-white">Prot</span>
+<span class="text-[10px] text-gray-400">80%</span>
+</div>
+</div>
+<!-- Ring 2 -->
+<div class="relative w-24 h-24">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-white/10" cx="48" cy="48" fill="transparent" r="42" stroke="currentColor" stroke-width="6"></circle>
+<circle class="ring-glow" cx="48" cy="48" fill="transparent" r="42" stroke="#13ec5b" stroke-dasharray="264" stroke-dashoffset="100" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-sm font-bold text-white">Carbs</span>
+<span class="text-xs text-gray-400">62%</span>
+</div>
+</div>
+<!-- Ring 3 -->
+<div class="relative w-20 h-20">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-white/10" cx="40" cy="40" fill="transparent" r="36" stroke="currentColor" stroke-width="6"></circle>
+<circle class="ring-glow" cx="40" cy="40" fill="transparent" r="36" stroke="#13ec5b" stroke-dasharray="226" stroke-dashoffset="160" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xs font-bold text-white">Grasa</span>
+<span class="text-[10px] text-gray-400">30%</span>
+</div>
+</div>
+</div>
+<div class="mt-4 text-center">
+<p class="text-sm text-gray-400">Total: <span class="text-white font-bold">1,850</span> / 2,200 kcal</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Tabs & Forms -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Tabs & Forms -->
+<div class="lg:col-span-7">
+<!-- Navigation Tabs -->
+<div class="bg-surface-card rounded-xl p-1 mb-6 inline-flex w-full sm:w-auto overflow-x-auto">
+<button class="flex-1 sm:flex-none px-6 py-2.5 rounded-lg bg-primary text-background-dark font-bold text-sm shadow-lg transition-all">
+                        Datos Biométricos
+                    </button>
+<button class="flex-1 sm:flex-none px-6 py-2.5 rounded-lg text-gray-400 hover:text-white font-medium text-sm transition-colors hover:bg-white/5">
+                        Mis Objetivos
+                    </button>
+<button class="flex-1 sm:flex-none px-6 py-2.5 rounded-lg text-gray-400 hover:text-white font-medium text-sm transition-colors hover:bg-white/5">
+                        Preferencias
+                    </button>
+</div>
+<!-- Biometrics Form -->
+<div class="bg-white dark:bg-surface-dark rounded-2xl p-8 shadow-lg border border-gray-100 dark:border-white/5">
+<h3 class="text-xl font-bold dark:text-white mb-6 flex items-center gap-2">
+<span class="material-icons-round text-primary">straighten</span>
+                        Medidas Corporales
+                    </h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+<div class="space-y-2">
+<label class="text-sm font-medium text-gray-500 dark:text-gray-400">Peso Actual</label>
+<div class="relative">
+<input class="w-full bg-background-light dark:bg-background-dark border-transparent focus:border-primary focus:ring-primary rounded-xl py-3 pl-4 pr-12 text-gray-900 dark:text-white font-bold text-lg transition-all" type="number" value="62.5"/>
+<span class="absolute right-4 top-3.5 text-gray-500 font-medium">kg</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-gray-500 dark:text-gray-400">Altura</label>
+<div class="relative">
+<input class="w-full bg-background-light dark:bg-background-dark border-transparent focus:border-primary focus:ring-primary rounded-xl py-3 pl-4 pr-12 text-gray-900 dark:text-white font-bold text-lg transition-all" type="number" value="168"/>
+<span class="absolute right-4 top-3.5 text-gray-500 font-medium">cm</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-gray-500 dark:text-gray-400">Edad</label>
+<div class="relative">
+<input class="w-full bg-background-light dark:bg-background-dark border-transparent focus:border-primary focus:ring-primary rounded-xl py-3 pl-4 pr-12 text-gray-900 dark:text-white font-bold text-lg transition-all" type="number" value="28"/>
+<span class="absolute right-4 top-3.5 text-gray-500 font-medium">años</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-gray-500 dark:text-gray-400">Nivel de Actividad</label>
+<div class="relative">
+<select class="w-full bg-background-light dark:bg-background-dark border-transparent focus:border-primary focus:ring-primary rounded-xl py-3 pl-4 pr-10 text-gray-900 dark:text-white font-medium text-base transition-all appearance-none">
+<option>Sedentario</option>
+<option selected="">Moderado (3-4 días)</option>
+<option>Activo (5-6 días)</option>
+<option>Atleta</option>
+</select>
+<span class="absolute right-4 top-3.5 text-gray-500 pointer-events-none">
+<span class="material-icons-round">expand_more</span>
+</span>
+</div>
+</div>
+</div>
+<h3 class="text-xl font-bold dark:text-white mb-4 flex items-center gap-2">
+<span class="material-icons-round text-primary">warning</span>
+                        Alergias &amp; Intolerancias
+                    </h3>
+<div class="flex flex-wrap gap-3 mb-8">
+<label class="inline-flex items-center cursor-pointer group">
+<input class="peer sr-only" type="checkbox"/>
+<div class="px-4 py-2 rounded-lg bg-background-light dark:bg-background-dark border border-gray-200 dark:border-white/10 peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-primary text-gray-500 dark:text-gray-300 transition-all font-medium select-none flex items-center gap-2">
+<span class="material-icons-round text-sm">check_circle_outline</span>
+                                Gluten
+                            </div>
+</label>
+<label class="inline-flex items-center cursor-pointer group">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="px-4 py-2 rounded-lg bg-background-light dark:bg-background-dark border border-gray-200 dark:border-white/10 peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-primary text-gray-500 dark:text-gray-300 transition-all font-medium select-none flex items-center gap-2">
+<span class="material-icons-round text-sm">check_circle</span>
+                                Lactosa
+                            </div>
+</label>
+<label class="inline-flex items-center cursor-pointer group">
+<input class="peer sr-only" type="checkbox"/>
+<div class="px-4 py-2 rounded-lg bg-background-light dark:bg-background-dark border border-gray-200 dark:border-white/10 peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-primary text-gray-500 dark:text-gray-300 transition-all font-medium select-none flex items-center gap-2">
+<span class="material-icons-round text-sm">check_circle_outline</span>
+                                Frutos Secos
+                            </div>
+</label>
+<label class="inline-flex items-center cursor-pointer group">
+<input class="peer sr-only" type="checkbox"/>
+<div class="px-4 py-2 rounded-lg bg-background-light dark:bg-background-dark border border-gray-200 dark:border-white/10 peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-primary text-gray-500 dark:text-gray-300 transition-all font-medium select-none flex items-center gap-2">
+<span class="material-icons-round text-sm">check_circle_outline</span>
+                                Mariscos
+                            </div>
+</label>
+<button class="px-4 py-2 rounded-lg border-2 border-dashed border-gray-300 dark:border-white/20 text-gray-400 hover:text-primary hover:border-primary transition-colors flex items-center gap-1">
+<span class="material-icons-round text-sm">add</span> Otra
+                        </button>
+</div>
+<div class="flex justify-end pt-4 border-t border-gray-200 dark:border-white/10">
+<button class="bg-primary text-background-dark font-bold px-8 py-3 rounded-xl hover:shadow-[0_0_20px_rgba(19,236,91,0.4)] transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                            Guardar Cambios
+                        </button>
+</div>
+</div>
+</div>
+<!-- Right Column: Nutrition Plans -->
+<div class="lg:col-span-5 flex flex-col h-full">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold dark:text-white">Planes Alimenticios</h2>
+<a class="text-sm text-primary hover:text-white transition-colors font-medium" href="#">Ver todos</a>
+</div>
+<div class="bg-surface-dark/50 rounded-2xl p-1 grid gap-4">
+<!-- Recommended Plan Card (Highlighted) -->
+<div class="bg-surface-card rounded-xl p-5 border border-primary/30 relative overflow-hidden group cursor-pointer hover:border-primary transition-colors">
+<div class="absolute top-0 right-0 bg-primary text-background-dark text-[10px] font-bold px-2 py-1 rounded-bl-lg z-10">RECOMENDADO</div>
+<!-- Background decoration -->
+<div class="absolute right-0 bottom-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="flex items-start gap-4 relative z-10">
+<div class="w-14 h-14 rounded-full bg-surface-dark flex items-center justify-center border border-white/10 group-hover:border-primary/50 transition-colors">
+<span class="material-icons-round text-primary text-2xl">local_fire_department</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-white text-lg">Pérdida de Peso (Déficit)</h3>
+<p class="text-sm text-gray-400 mt-1 mb-3">Diseñado para quemar grasa manteniendo masa muscular. Alto en fibra y proteína.</p>
+<div class="flex flex-wrap gap-2 text-xs">
+<span class="bg-background-dark px-2 py-1 rounded text-gray-300">1600 kcal</span>
+<span class="bg-background-dark px-2 py-1 rounded text-gray-300">Low Carb</span>
+</div>
+</div>
+<div class="self-center">
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-background-dark hover:scale-110 transition-transform shadow-lg shadow-primary/30">
+<span class="material-icons-round text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Other Plan Card -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 border border-transparent hover:border-gray-300 dark:hover:border-white/20 transition-all cursor-pointer group">
+<div class="flex items-start gap-4">
+<div class="w-14 h-14 rounded-full bg-background-light dark:bg-background-dark flex items-center justify-center border border-gray-200 dark:border-white/5 group-hover:border-white/20 transition-colors">
+<span class="material-icons-round text-blue-400 text-2xl">fitness_center</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-gray-900 dark:text-white text-lg">Ganancia Muscular</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-3">Superávit calórico controlado para hipertrofia máxima.</p>
+<div class="flex flex-wrap gap-2 text-xs">
+<span class="bg-background-light dark:bg-background-dark px-2 py-1 rounded text-gray-500 dark:text-gray-300">2800 kcal</span>
+<span class="bg-background-light dark:bg-background-dark px-2 py-1 rounded text-gray-500 dark:text-gray-300">High Protein</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Other Plan Card -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 border border-transparent hover:border-gray-300 dark:hover:border-white/20 transition-all cursor-pointer group">
+<div class="flex items-start gap-4">
+<div class="w-14 h-14 rounded-full bg-background-light dark:bg-background-dark flex items-center justify-center border border-gray-200 dark:border-white/5 group-hover:border-white/20 transition-colors">
+<span class="material-icons-round text-purple-400 text-2xl">spa</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-gray-900 dark:text-white text-lg">Keto Estricta</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-3">Bajo en carbohidratos para entrar en cetosis metabólica.</p>
+<div class="flex flex-wrap gap-2 text-xs">
+<span class="bg-background-light dark:bg-background-dark px-2 py-1 rounded text-gray-500 dark:text-gray-300">2000 kcal</span>
+<span class="bg-background-light dark:bg-background-dark px-2 py-1 rounded text-gray-500 dark:text-gray-300">High Fat</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Promo -->
+<div class="mt-6 relative rounded-2xl overflow-hidden min-h-[160px] flex items-center p-6 border border-primary/20">
+<img alt="Abstract digital AI pattern" class="absolute inset-0 w-full h-full object-cover opacity-20" data-alt="Abstract green digital wave pattern" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrigqJ3IcMvylq6dx6YoyD7Xuw6P9aTKi4wP17tw4Zt86109sntJRGyl5WWP4lJprO0fhoMZdmj8RIikut6IKBuuiEbadFaXaN8IeOIwUaOOt61nb0ikFZ2X9-hIqTAjYL46iC_Wa2ZCJYTBlZBB1M33AW4WWRhTpw8cK2jjiAsEmVTUk2MA0O8UMJOXWdM9BtMrBbMHiyR_ZkZfr4vAhnyqyNRvSHpge-0nnOz9dTII1Br10jsxPEV8vHeKDm_iAHA8cXtp635H8g"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background-dark via-background-dark/90 to-transparent"></div>
+<div class="relative z-10 max-w-xs">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-icons-round text-primary animate-pulse">auto_awesome</span>
+<span class="text-xs font-bold uppercase tracking-wider text-primary">AI Coach</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">¿No encuentras tu plan?</h3>
+<p class="text-sm text-gray-400 mb-4">Deja que nuestra IA analice tus datos biométricos y cree una rutina perfecta para ti.</p>
+<button class="bg-white text-background-dark font-bold px-4 py-2 rounded-lg text-sm hover:bg-primary transition-colors">
+                            Generar con IA
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Simple footer -->
+<footer class="border-t border-gray-200 dark:border-white/5 bg-background-light dark:bg-background-dark py-8 mt-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-sm text-gray-500 dark:text-gray-400">© 2023 FitMarket. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-gray-400 hover:text-primary transition-colors text-sm" href="#">Privacy</a>
+<a class="text-gray-400 hover:text-primary transition-colors text-sm" href="#">Terms</a>
+<a class="text-gray-400 hover:text-primary transition-colors text-sm" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitMarket - Tu bienestar, simplificado</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#13ec5b",
+                "background-light": "#f6f8f6",
+                "background-dark": "#102216",
+                "background-card": "#172f20", // Slightly lighter dark green for cards
+                "neutral-dark": "#0b1810", // Darker shade for footers/navs
+                },
+                fontFamily: {
+                "display": ["Inter", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for horizontal scrolling */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-display selection:bg-primary selection:text-background-dark">
+<!-- Navbar -->
+<nav class="fixed top-0 w-full z-50 backdrop-blur-lg bg-white/80 dark:bg-background-dark/80 border-b border-gray-200 dark:border-white/5">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- Logo -->
+<div class="flex-shrink-0 flex items-center gap-2">
+<span class="material-icons-round text-primary text-3xl">fitness_center</span>
+<span class="font-bold text-2xl tracking-tight text-gray-900 dark:text-white">FitMarket</span>
+</div>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors" href="#">Entrenadores</a>
+<a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors" href="#">Tienda</a>
+<a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors" href="#">Nutrición AI</a>
+</div>
+<!-- Search & Actions -->
+<div class="hidden md:flex items-center space-x-6">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons-round text-gray-400 text-sm">search</span>
+</div>
+<input class="block w-full pl-9 pr-3 py-2 border border-gray-200 dark:border-white/10 rounded-full leading-5 bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-gray-300 placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-all w-48 focus:w-64" placeholder="Buscar..." type="text"/>
+</div>
+<button class="text-gray-500 hover:text-white font-medium text-sm flex items-center gap-1">
+<span>ES</span>
+<span class="material-icons-round text-sm">expand_more</span>
+</button>
+<div class="flex items-center space-x-3">
+<a class="text-sm font-medium text-gray-600 dark:text-white hover:text-primary transition-colors" href="#">Login</a>
+<a class="inline-flex items-center justify-center px-5 py-2 border border-transparent text-sm font-medium rounded-full text-background-dark bg-primary hover:bg-opacity-90 shadow-lg shadow-primary/20 transition-all" href="#">
+                            Registrarse
+                        </a>
+</div>
+</div>
+<!-- Mobile menu button -->
+<div class="flex md:hidden">
+<button class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none" type="button">
+<span class="material-icons-round">menu</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-16 lg:pt-48 lg:pb-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+<!-- Text Content -->
+<div class="text-center lg:text-left">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wide mb-6">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                        Nuevo: Análisis de comidas con IA 2.0
+                    </div>
+<h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6">
+                        Tu bienestar, <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-400">simplificado.</span>
+</h1>
+<p class="mt-4 max-w-2xl mx-auto lg:mx-0 text-xl text-gray-400 font-light">
+                        Entrenadores expertos, tienda premium y nutrición con IA. Todo en un solo ecosistema diseñado para potenciar tu mejor versión.
+                    </p>
+<div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+<a class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-medium rounded-xl text-background-dark bg-primary hover:bg-opacity-90 shadow-[0_0_20px_rgba(19,236,91,0.3)] transition-all" href="#">
+                            Empezar Gratis
+                        </a>
+<a class="inline-flex items-center justify-center px-8 py-4 border border-white/10 text-base font-medium rounded-xl text-white bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all" href="#">
+<span class="material-icons-round mr-2 text-primary">play_circle</span>
+                            Ver Demo
+                        </a>
+</div>
+<div class="mt-10 flex items-center justify-center lg:justify-start space-x-6 text-gray-500 text-sm">
+<div class="flex items-center gap-2">
+<span class="material-icons-round text-primary text-base">check_circle</span>
+<span>Sin tarjeta de crédito</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-icons-round text-primary text-base">check_circle</span>
+<span>Cancelación flexible</span>
+</div>
+</div>
+</div>
+<!-- Hero Visual -->
+<div class="relative lg:h-[600px] w-full flex items-center justify-center">
+<!-- Decorative blobs -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] pointer-events-none"></div>
+<!-- Main Image container using a grid collage feel -->
+<div class="relative w-full max-w-lg">
+<!-- Top Right: Trainer -->
+<div class="absolute top-0 right-0 w-64 h-80 rounded-2xl overflow-hidden shadow-2xl border-4 border-background-dark transform rotate-3 hover:rotate-0 transition-transform duration-500 z-10">
+<img alt="personal trainer instructing in gym" class="w-full h-full object-cover" data-alt="Male fitness trainer in gym setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEuczxxRMHKylfy7stEJ2rSGTmQpxFMILSw1epmFcfZ2L6NVuQIst5yLlxfeF-8_CPzAlDDKblTOaHxxgcHw6w9iB9DszK5CJ6O3VBgtlkuVdW6oFhTZpwx1WMbn3n4hTayapNccxtZv_KndR5ZgyL0cyuqbkc-L1DlzRDu-dOKUgf5YQaZrOaRV-1OBXuSj2td2wpYQIOnTSI8DM7ihWPZ0xAlPrN0yDC6GO3TT4iPbeySoAKa7AqZNECEJMy8GDlMDt9dAx-FZ2F"/>
+<div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+<p class="text-white font-bold text-sm">Entrenamiento Personal</p>
+</div>
+</div>
+<!-- Bottom Left: Food -->
+<div class="absolute bottom-0 left-0 w-60 h-60 rounded-2xl overflow-hidden shadow-2xl border-4 border-background-dark transform -rotate-3 hover:rotate-0 transition-transform duration-500 z-20">
+<img alt="healthy salad bowl with avocado" class="w-full h-full object-cover" data-alt="Healthy green salad bowl top view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCetx7vPddVFAhRYuhEkmldxohQReJVqmQ7leh3CvatCzrpl4RZa51BK9XCibjJkvOPiMtYcf8CX4sPY2umL__NykD_hKm2E7FAgMnhjbuIaK7xk3o8Svh1bdqtmsHfIxK4wQvBEeYQDM1hfYdHmn_5Uz0SG_llwiym7H2nF-V5BJBG3rrbxEHD8wnX5FkFw8q_nl5xvwrkDGlMoFvge-WV1WWH5cxTtCw8vx9jCpoVFqRk6RKlfqElrWncBr0bUB9HSdx5SwyS9uM3"/>
+<div class="absolute top-4 right-4 bg-background-dark/80 backdrop-blur px-3 py-1 rounded-full border border-primary/30 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs text-white font-mono">IA Analizando...</span>
+</div>
+</div>
+<!-- Floating Badge -->
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 bg-background-card border border-white/10 p-4 rounded-xl shadow-xl flex items-center gap-3 w-max">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-background-dark">
+<span class="material-icons-round">bolt</span>
+</div>
+<div>
+<p class="text-white font-bold text-sm">Resultados Reales</p>
+<p class="text-gray-400 text-xs">+15k usuarios activos</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Pillars -->
+<section class="py-20 bg-background-light dark:bg-[#0c1a11]">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Ecosistema FitMarket</h2>
+<h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Todo lo que necesitas</h3>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Pillar 1 -->
+<div class="group relative bg-white dark:bg-background-card p-8 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all border border-gray-100 dark:border-white/5">
+<div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-background-dark transition-colors">
+<span class="material-icons-round text-3xl">fitness_center</span>
+</div>
+<h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Entrenadores Expertos</h4>
+<p class="text-gray-500 dark:text-gray-400 mb-6">Encuentra al profesional ideal para tus metas. Yoga, CrossFit, Musculación y más.</p>
+<a class="inline-flex items-center text-primary font-medium hover:underline" href="#">
+                        Explorar Entrenadores <span class="material-icons-round text-sm ml-1">arrow_forward</span>
+</a>
+</div>
+<!-- Pillar 2 -->
+<div class="group relative bg-white dark:bg-background-card p-8 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all border border-gray-100 dark:border-white/5">
+<div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-background-dark transition-colors">
+<span class="material-icons-round text-3xl">shopping_bag</span>
+</div>
+<h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Tienda Premium</h4>
+<p class="text-gray-500 dark:text-gray-400 mb-6">Suplementos verificados y equipamiento de alta calidad entregados en tu puerta.</p>
+<a class="inline-flex items-center text-primary font-medium hover:underline" href="#">
+                        Ver Productos <span class="material-icons-round text-sm ml-1">arrow_forward</span>
+</a>
+</div>
+<!-- Pillar 3 -->
+<div class="group relative bg-white dark:bg-background-card p-8 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all border border-gray-100 dark:border-white/5">
+<div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-background-dark transition-colors">
+<span class="material-icons-round text-3xl">smart_toy</span>
+</div>
+<h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Nutrición con IA</h4>
+<p class="text-gray-500 dark:text-gray-400 mb-6">Sube una foto de tu comida y obtén un desglose instantáneo de macros y calorías.</p>
+<a class="inline-flex items-center text-primary font-medium hover:underline" href="#">
+                        Probar Demo <span class="material-icons-round text-sm ml-1">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Trainers (Horizontal Scroll) -->
+<section class="py-20 overflow-hidden relative border-t border-gray-100 dark:border-white/5">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 flex justify-between items-end">
+<div>
+<h3 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Entrenadores Destacados</h3>
+<p class="text-gray-500 mt-2">Profesionales top calificados por la comunidad</p>
+</div>
+<div class="hidden sm:flex gap-2">
+<button class="w-10 h-10 rounded-full border border-gray-300 dark:border-white/20 flex items-center justify-center text-gray-500 hover:border-primary hover:text-primary transition-colors">
+<span class="material-icons-round">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-gray-300 dark:border-white/20 flex items-center justify-center text-gray-500 hover:border-primary hover:text-primary transition-colors">
+<span class="material-icons-round">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Scroll Container -->
+<div class="flex overflow-x-auto hide-scroll pb-10 pl-4 sm:pl-[calc((100vw-1280px)/2+1rem)] gap-6">
+<!-- Trainer Card 1 -->
+<div class="min-w-[280px] w-[280px] bg-white dark:bg-background-card rounded-xl overflow-hidden border border-gray-100 dark:border-white/5 shadow-lg group hover:-translate-y-1 transition-transform duration-300">
+<div class="relative h-64">
+<img alt="Fit man doing workout outdoors" class="w-full h-full object-cover" data-alt="Male trainer lifting weights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpR9y2iDas9jVrETX11dw4CFMOfCWcXWqlKTj-sIMx0w6oePO1PJi5cTn2SGvIEe4nC1lID061YyeaHTPcBIXG3V5aynUFVfrqJTAQaSEFxew8E0pR5bvAg5ErsltcVKvw6LTkaBrsJhuKVxOJD8-qiWK5-K6LDAiI7bDnopOJE4y2ZluDuMR7YYyDqK-xNhyBeuzdtYtiegEb0K8akCxm3NQzNJ_VdL9JvIMva_XZ1KTlrXN0Bq0gU_a7GLS38OHRx-OpB0xKP6qX"/>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-black/80 backdrop-blur px-2 py-1 rounded-md flex items-center gap-1 text-xs font-bold text-yellow-400">
+<span class="material-icons-round text-sm">star</span>
+<span>4.9</span>
+</div>
+</div>
+<div class="p-5">
+<h4 class="text-lg font-bold text-gray-900 dark:text-white">Carlos Rivera</h4>
+<p class="text-sm text-gray-500 mb-3">Especialista en Hipertrofia</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-gray-100 dark:bg-white/5 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Pesas</span>
+<span class="px-2 py-1 bg-gray-100 dark:bg-white/5 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Crossfit</span>
+</div>
+<button class="w-full py-2 bg-transparent border border-primary text-primary hover:bg-primary hover:text-background-dark rounded-lg font-medium text-sm transition-colors">
+                        Reservar Clase
+                    </button>
+</div>
+</div>
+<!-- Trainer Card 2 -->
+<div class="min-w-[280px] w-[280px] bg-white dark:bg-background-card rounded-xl overflow-hidden border border-gray-100 dark:border-white/5 shadow-lg group hover:-translate-y-1 transition-transform duration-300">
+<div class="relative h-64">
+<img alt="Woman yoga instructor" class="w-full h-full object-cover" data-alt="Female yoga instructor meditating" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsdwTagTkN2WX82ek6z9xK_3l6ZcyDxl467MJrFcPi-QUIKYPT3aN1WE3UNEWWL7ty4tkPO8qod3i-Pjbh-YAIzGuSTm6Rufs1O8TIkxgJQnK1d8jj2S7l6Id1p6eKzlxbl6OTtqPMxpCKFFCymYtZlQ5iBjNQnMYmUiyn98F3tocFU5xvX7mg-eZX23sBetpqmOAVhRQ4_sJndhBk0XjGgKNYF1DKAsWJThCfk5PU4pawQXDaj6R2dYPEeH53L4g5MQZFkbyDx3E9"/>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-black/80 backdrop-blur px-2 py-1 rounded-md flex items-center gap-1 text-xs font-bold text-yellow-400">
+<span class="material-icons-round text-sm">star</span>
+<span>5.0</span>
+</div>
+</div>
+<div class="p-5">
+<h4 class="text-lg font-bold text-gray-900 dark:text-white">Ana Martínez</h4>
+<p class="text-sm text-gray-500 mb-3">Yoga &amp; Mindfulness</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-gray-100 dark:bg-white/5 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Yoga</span>
+<span class="px-2 py-1 bg-gray-100 dark:bg-white/5 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Pilates</span>
+</div>
+<button class="w-full py-2 bg-transparent border border-primary text-primary hover:bg-primary hover:text-background-dark rounded-lg font-medium text-sm transition-colors">
+                        Reservar Clase
+                    </button>
+</div>
+</div>
+<!-- Trainer Card 3 -->
+<div class="min-w-[280px] w-[280px] bg-white dark:bg-background-card rounded-xl overflow-hidden border border-gray-100 dark:border-white/5 shadow-lg group hover:-translate-y-1 transition-transform duration-300">
+<div class="relative h-64">
+<img alt="Strong man gym instructor" class="w-full h-full object-cover" data-alt="Male bodybuilder posing in gym" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh_BvVWX20Y8tAYE1QyJZ9nFSwIj0NT7LVOJEG4yDCdAc6br9ObvKm6T1GzkEjlzhQF-LTGPw1SkJV_1mrrW9h2YeqJfbiMDRXveohEnJWazcW6p1Gwc8SJ8kAUMQsRsMpFa1_CBOKTeb3P_8uN6O6pi5OVo7JqUBksyGQjX0k0jNv-MTg50IBCTrxaHtbSalcYoCbanrF29Xnm17yGPXFNco2FTS364ZMDnO9mOTidXkqGb9mmlhukt_BBIuiK8mp6hbdvqVr5Zs8"/>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-black/80 backdrop-blur px-2 py-1 rounded-md flex items-center gap-1 text-xs font-bold text-yellow-400">
+<span class="material-icons-round text-sm">star</span>
+<span>4.8</span>
+</div>
+</div>
+<div class="p-5">
+<h4 class="text-lg font-bold text-gray-900 dark:text-white">David Torres</h4>
+<p class="text-sm text-gray-500 mb-3">Coach de Calistenia</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-gray-100 dark:bg-white/5 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Calistenia</span>
+<span class="px-2 py-1 bg-gray-100 dark:bg-white/5 rounded text-xs font-medium text-gray-600 dark:text-gray-300">HIIT</span>
+</div>
+<button class="w-full py-2 bg-transparent border border-primary text-primary hover:bg-primary hover:text-background-dark rounded-lg font-medium text-sm transition-colors">
+                        Reservar Clase
+                    </button>
+</div>
+</div>
+<!-- Trainer Card 4 -->
+<div class="min-w-[280px] w-[280px] bg-white dark:bg-background-card rounded-xl overflow-hidden border border-gray-100 dark:border-white/5 shadow-lg group hover:-translate-y-1 transition-transform duration-300 pr-4">
+<div class="relative h-64">
+<img alt="Woman instructor stretching" class="w-full h-full object-cover" data-alt="Female stretching coach outdoors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXTBo9vsm69xcwKAIE5OclV37wnw3MswTO4QAU8UYxaggrgRIUNqkSgulBakzwuyHoip9OEogR50j3Xr2ad0sRmb6CPHX8m2kg7o9n_HqUfHrsjQbViBhJBjsbOvdQKHGhpNcGDALXPem-zRQfIGiLgv758MuzFIEOWSr1FnK1jQDL2A8im0B3DV8kNEP9KAthxZCEp6IDZgba-iT2TpuEdUDZ668AgDu-mkpbNAxg4E1I6pPo9uObCSLXf-qdrClNnrB3wBE4Bn6l"/>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-black/80 backdrop-blur px-2 py-1 rounded-md flex items-center gap-1 text-xs font-bold text-yellow-400">
+<span class="material-icons-round text-sm">star</span>
+<span>4.9</span>
+</div>
+</div>
+<div class="p-5">
+<h4 class="text-lg font-bold text-gray-900 dark:text-white">Elena Gomez</h4>
+<p class="text-sm text-gray-500 mb-3">Movilidad y Flexibilidad</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-gray-100 dark:bg-white/5 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Flexibilidad</span>
+<span class="px-2 py-1 bg-gray-100 dark:bg-white/5 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Recovery</span>
+</div>
+<button class="w-full py-2 bg-transparent border border-primary text-primary hover:bg-primary hover:text-background-dark rounded-lg font-medium text-sm transition-colors">
+                        Reservar Clase
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Feature Section -->
+<section class="py-24 bg-background-dark relative overflow-hidden">
+<!-- Background Grid Effect -->
+<div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 pointer-events-none"></div>
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<!-- Interactive Phone Mockup Area -->
+<div class="order-2 lg:order-1 flex justify-center">
+<div class="relative w-[320px] h-[600px] bg-black border-8 border-gray-800 rounded-[3rem] shadow-2xl overflow-hidden">
+<!-- Screen Content -->
+<div class="relative h-full w-full bg-gray-900">
+<!-- Image being scanned -->
+<img alt="Salad bowl on phone screen" class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="Food salad bowl being scanned on mobile screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhs3BQCoryiMUkeOQEwfe6slNzBTHSRq9fsPrlZC8SaomRLWKx2vE_WvI2jY3eik1C8iV4AGigrV4IZczulFJ5IfP3_9Gt2mC7ohBOC1ZahtyX6B_iVOFihDzt_fp7_ngZU52cbB7IfZuv11fFZk3s3K3A2kOJLxji1NbLmJGaAvWe6CwAtXItjRsJ4l0NiDK6lEf9uDfmf_mRC0lZdTPCZtyUiqtThYx6Z3a3JMZtlNgFXAOeFTOytau3dqyh8AX-cDAcOrKa2OZg"/>
+<!-- Scanning Overlay -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/10 to-transparent animate-scan" style="background-size: 100% 200%; height: 50%;"></div>
+<div class="absolute top-1/4 left-0 right-0 h-0.5 bg-primary shadow-[0_0_15px_rgba(19,236,91,0.8)]"></div>
+<!-- UI Overlay -->
+<div class="absolute bottom-0 inset-x-0 bg-black/80 backdrop-blur-md p-6 rounded-t-3xl border-t border-white/10">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-white font-bold text-lg">Bowl Saludable</h4>
+<span class="bg-primary text-background-dark text-xs font-bold px-2 py-1 rounded">98% Match</span>
+</div>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="bg-white/5 p-2 rounded-lg border border-white/5">
+<p class="text-xs text-gray-400">Calorías</p>
+<p class="text-white font-bold">450</p>
+</div>
+<div class="bg-white/5 p-2 rounded-lg border border-white/5">
+<p class="text-xs text-gray-400">Proteína</p>
+<p class="text-primary font-bold">28g</p>
+</div>
+<div class="bg-white/5 p-2 rounded-lg border border-white/5">
+<p class="text-xs text-gray-400">Carbs</p>
+<p class="text-white font-bold">42g</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Text Content -->
+<div class="order-1 lg:order-2">
+<div class="inline-flex items-center gap-2 text-primary font-mono text-sm mb-4">
+<span class="material-icons-round text-base">qr_code_scanner</span>
+<span>IA Vision Technology</span>
+</div>
+<h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">¿No sabes cuántas calorías comes?</h2>
+<p class="text-xl text-gray-400 mb-8">
+                        Olvídate de pesar ingredientes. Nuestra inteligencia artificial analiza tu plato en segundos y te dice exactamente qué estás comiendo.
+                    </p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary mt-1">
+<span class="material-icons-round text-sm">check</span>
+</div>
+<div>
+<h5 class="text-white font-bold">Análisis Instantáneo</h5>
+<p class="text-sm text-gray-500">Solo apunta tu cámara y listo.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary mt-1">
+<span class="material-icons-round text-sm">check</span>
+</div>
+<div>
+<h5 class="text-white font-bold">Desglose de Macros</h5>
+<p class="text-sm text-gray-500">Proteínas, grasas, carbohidratos y micronutrientes.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary mt-1">
+<span class="material-icons-round text-sm">check</span>
+</div>
+<div>
+<h5 class="text-white font-bold">Sincronización con Apple Health</h5>
+<p class="text-sm text-gray-500">Tus datos donde los necesitas.</p>
+</div>
+</li>
+</ul>
+<button class="px-8 py-3 bg-white text-background-dark font-bold rounded-lg hover:bg-gray-100 transition-colors flex items-center gap-2">
+                        Probar Análisis Gratis
+                        <span class="material-icons-round">photo_camera</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Trending Products -->
+<section class="py-20 bg-background-light dark:bg-[#0c1a11]">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center mb-10">
+<h3 class="text-3xl font-bold text-gray-900 dark:text-white">Lo más vendido</h3>
+<a class="text-primary font-medium hover:underline text-sm hidden sm:block" href="#">Ver toda la tienda</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<div class="bg-white dark:bg-background-card rounded-lg border border-gray-100 dark:border-white/5 p-4 relative group">
+<div class="absolute top-4 right-4 z-10">
+<button class="w-8 h-8 rounded-full bg-gray-100 dark:bg-black/40 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors">
+<span class="material-icons-round text-sm">favorite</span>
+</button>
+</div>
+<div class="h-48 rounded-md bg-gray-50 dark:bg-neutral-dark mb-4 flex items-center justify-center overflow-hidden">
+<img alt="Protein powder jar" class="h-full object-contain mix-blend-multiply dark:mix-blend-normal" data-alt="Black protein powder container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWeFGO5n0ypfZDcH6jiCWnFK4ZhusCTdZO8EZgI8jLe_cmWuApqK-Jfbijvjcc9AQpvd89gW-h2_ZzY8l7Yy_VraC7HKuvOkmWRt22G6uW3qGA_tk3xeLHbVTceZSysAC4_zO0ThArVtlgHOK3vO19gPnDCOAcJp9hOo5bgzybht9vqgaYJNa5qCDNsAMLCWzvjo7-xVN38CKovTGX-Sncs5uMR9t3E3UEu_MhfSfTZX1O0o9dfWTuvHBnh0w1PtfAnaXt1eJy3JbT"/>
+</div>
+<div class="flex flex-col h-24 justify-between">
+<div>
+<p class="text-xs text-gray-500 mb-1">Suplementos</p>
+<h4 class="text-sm font-bold text-gray-900 dark:text-white line-clamp-2">Whey Protein Isolate - Chocolate</h4>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="text-lg font-bold text-primary">$45.00</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-background-dark hover:bg-opacity-90 shadow-md">
+<span class="material-icons-round text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-white dark:bg-background-card rounded-lg border border-gray-100 dark:border-white/5 p-4 relative group">
+<div class="h-48 rounded-md bg-gray-50 dark:bg-neutral-dark mb-4 flex items-center justify-center overflow-hidden">
+<img alt="Dumbbells set" class="h-full object-contain mix-blend-multiply dark:mix-blend-normal" data-alt="Pair of adjustable dumbbells" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXu9iRFTDQYk6cF2sXVksYs1r0QIqnltwAjM4idr35-ZmAg0C3d897p4nWq5-NtIMrZUkENulA8nueR5MlXsWF-OoP8B4p_FrNiGiZVxIfHgnXM_beyxjsdXzWpseyfcdRZ3tlKWifz-Dzk5D5VnLUPvLX0Z9nssocltEIk-uK1cOi48KNjGdrmiqxFbkEnZRLN_Byxzpa8WZtAMrJw6UGPgmvfF4UeK3oy_rfDDq_pOCZd3egCJBnf0-HotnvMS6iKT3HbobN7_Ad"/>
+</div>
+<div class="flex flex-col h-24 justify-between">
+<div>
+<p class="text-xs text-gray-500 mb-1">Equipo</p>
+<h4 class="text-sm font-bold text-gray-900 dark:text-white line-clamp-2">Mancuernas Ajustables Pro</h4>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="text-lg font-bold text-primary">$120.00</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-background-dark hover:bg-opacity-90 shadow-md">
+<span class="material-icons-round text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-white dark:bg-background-card rounded-lg border border-gray-100 dark:border-white/5 p-4 relative group">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-primary text-background-dark text-[10px] font-bold px-2 py-0.5 rounded">OFERTA</span>
+</div>
+<div class="h-48 rounded-md bg-gray-50 dark:bg-neutral-dark mb-4 flex items-center justify-center overflow-hidden">
+<img alt="Vitamins bottle" class="h-full object-contain mix-blend-multiply dark:mix-blend-normal" data-alt="Multivitamin bottle with pills" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWySgp0hkhgNc1ohl5TpZXH0gv3-lrLXSNL6yQNAlA3UCKuB9QuKfJV2O_d8UTQVY9SgA8sf-tzwrPmGTRjYsMcD-zZqLCOICTUUPv-DdI2f1bFDQjfItJIpcIJOMyt6wsTza--Hwk5uf2UwJgIaWS8kVMRgvp1FAQPfMaEAjwMcpZ51Gu9L0ieHA1_fJkLk31AN-E8Q8ExBO8In-wDNg2xFGJzhI9o2x4GyMbqjjjh4tzfb453CD-FoKiFlsH_sF-PT4Xw_pDoTez"/>
+</div>
+<div class="flex flex-col h-24 justify-between">
+<div>
+<p class="text-xs text-gray-500 mb-1">Salud</p>
+<h4 class="text-sm font-bold text-gray-900 dark:text-white line-clamp-2">Multivitamínico Diario</h4>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold text-primary">$25.00</span>
+<span class="text-xs text-gray-500 line-through">$35.00</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-background-dark hover:bg-opacity-90 shadow-md">
+<span class="material-icons-round text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-white dark:bg-background-card rounded-lg border border-gray-100 dark:border-white/5 p-4 relative group">
+<div class="h-48 rounded-md bg-gray-50 dark:bg-neutral-dark mb-4 flex items-center justify-center overflow-hidden">
+<img alt="Smart watch" class="h-full object-contain mix-blend-multiply dark:mix-blend-normal" data-alt="Fitness tracker smart watch" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyPiPSeMMULUQCDQalnorfr_GkD_wranNwXeuycIUs8t1Fz5VTcNKW--ugJPvb-OuIIAfAtqEWfM9oWmst7_Z9oL-RqZURlW7jCOFeaacnjVOKeCc9O7AMEG--dhDs71f5Ywabtrt85NnaaFK8fWdnOvFWf18v3zb35nfIJrRWNvCKw5OWbiPu636XLQChsnJm-VE5_eg8YBUfU9KCoD6PMaeKsLoDZ2iKdvu_vg3KzuyulC0AaznfW7uCRGljKXGx1EHyo1UVSDkC"/>
+</div>
+<div class="flex flex-col h-24 justify-between">
+<div>
+<p class="text-xs text-gray-500 mb-1">Tecnología</p>
+<h4 class="text-sm font-bold text-gray-900 dark:text-white line-clamp-2">FitBand Series 5</h4>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="text-lg font-bold text-primary">$89.99</span>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-background-dark hover:bg-opacity-90 shadow-md">
+<span class="material-icons-round text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 text-center sm:hidden">
+<a class="text-primary font-medium hover:underline text-sm" href="#">Ver toda la tienda</a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-white dark:bg-neutral-dark border-t border-gray-200 dark:border-white/5 pt-16 pb-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+<div class="col-span-2 lg:col-span-2">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-icons-round text-primary text-2xl">fitness_center</span>
+<span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">FitMarket</span>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-sm max-w-xs mb-6">
+                        La plataforma definitiva para alcanzar tus objetivos de fitness. Entrena, aliméntate y equipate con los mejores.
+                    </p>
+<div class="flex space-x-4">
+<a class="text-gray-400 hover:text-primary transition-colors" href="#">
+<span class="material-icons-round">facebook</span>
+</a>
+<a class="text-gray-400 hover:text-primary transition-colors" href="#">
+<span class="material-icons-round">smart_display</span> <!-- Using smart_display as Youtube-ish icon -->
+</a>
+<a class="text-gray-400 hover:text-primary transition-colors" href="#">
+<span class="material-icons-round">camera_alt</span> <!-- Instagram-ish -->
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white mb-4">Plataforma</h4>
+<ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">Entrenadores</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Tienda</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Análisis IA</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Planes</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white mb-4">Compañía</h4>
+<ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">Sobre Nosotros</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Carreras</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Blog</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contacto</a></li>
+</ul>
+</div>
+<div class="col-span-2 md:col-span-4 lg:col-span-1">
+<h4 class="font-bold text-gray-900 dark:text-white mb-4">Boletín</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Recibe tips de nutrición y ofertas exclusivas.</p>
+<form class="flex flex-col gap-2">
+<input class="w-full px-4 py-2 rounded-lg bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-sm focus:outline-none focus:border-primary text-gray-900 dark:text-white" placeholder="Tu email" type="email"/>
+<button class="w-full py-2 bg-primary text-background-dark font-bold text-sm rounded-lg hover:bg-opacity-90 transition-colors">
+                            Suscribirse
+                        </button>
+</form>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-gray-500">© 2023 FitMarket Inc. Todos los derechos reservados.</p>
+<div class="flex gap-6 text-xs text-gray-500">
+<a class="hover:text-gray-900 dark:hover:text-white" href="#">Privacidad</a>
+<a class="hover:text-gray-900 dark:hover:text-white" href="#">Términos</a>
+<a class="hover:text-gray-900 dark:hover:text-white" href="#">Cookies</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

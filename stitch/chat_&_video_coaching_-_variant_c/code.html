@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitMarket - Chat &amp; Video Coaching</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        // Deriving neutrals from primary hue (approx 140deg)
+                        "neutral-900": "#051108",
+                        "neutral-800": "#0a1f10",
+                        "neutral-700": "#152e1c",
+                        "neutral-600": "#24422d",
+                        "neutral-500": "#3a5c45",
+                        "neutral-400": "#587a64",
+                        "neutral-300": "#7ea08b",
+                        "neutral-200": "#a8c4b2",
+                        "neutral-100": "#d4e6db",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a1f10; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #24422d; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a5c45; 
+        }
+        
+        .glass-panel {
+            background: rgba(16, 34, 22, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(19, 236, 91, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-display h-screen overflow-hidden flex selection:bg-primary selection:text-background-dark">
+<!-- Global Navigation Rail -->
+<nav class="w-20 flex-shrink-0 bg-neutral-900 border-r border-neutral-700 flex flex-col items-center py-6 gap-8 z-20">
+<!-- Logo -->
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-background-dark font-bold text-xl shadow-[0_0_15px_rgba(19,236,91,0.4)]">
+            FM
+        </div>
+<!-- Menu Items -->
+<div class="flex flex-col gap-6 w-full items-center">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-neutral-400 hover:bg-neutral-800 hover:text-white transition-colors group">
+<span class="material-icons">storefront</span>
+<div class="absolute left-16 px-2 py-1 bg-neutral-700 rounded text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Market</div>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-neutral-400 hover:bg-neutral-800 hover:text-white transition-colors group">
+<span class="material-icons">restaurant_menu</span>
+<div class="absolute left-16 px-2 py-1 bg-neutral-700 rounded text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Meal Analysis</div>
+</button>
+<button class="w-10 h-10 rounded-lg bg-neutral-800 text-primary flex items-center justify-center shadow-inner group relative">
+<span class="material-icons">chat_bubble</span>
+<div class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-neutral-900"></div>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-neutral-400 hover:bg-neutral-800 hover:text-white transition-colors group">
+<span class="material-icons">fitness_center</span>
+<div class="absolute left-16 px-2 py-1 bg-neutral-700 rounded text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Workouts</div>
+</button>
+</div>
+<!-- Bottom Items -->
+<div class="mt-auto flex flex-col gap-6 items-center">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-neutral-400 hover:bg-neutral-800 hover:text-white transition-colors">
+<span class="material-icons">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-neutral-700">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a young woman looking at camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADnQLLCTKMmiNijfhQKwktGDiazH2a_Faabq0h-XagZwZ0_SOsXjVZiABdzbskLw5Gonqdz6a_1syu-zYCq5k_2eed8JtcuE0frMD8ImwMRZOcC9pcFdtYjKF7Ie2RzK4F82GnIYrK0AAOGmODncHdVeUYEzRPWiqBBHugkr7NNcBnjRky4efrlBY4ypm03UCsX38VBpIWu2qUWI-MKJsQLTUrtK9EUySesnU5x2SsoPmNjtVpSRJdc4LJ8CA2WVC8QVm9NTRak2if"/>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Sidebar: Conversation List -->
+<aside class="w-80 flex-shrink-0 bg-background-dark border-r border-neutral-700 flex flex-col">
+<!-- Sidebar Header -->
+<div class="p-5 border-b border-neutral-700">
+<h2 class="text-xl font-bold text-white mb-4">Messages</h2>
+<div class="relative">
+<span class="material-icons absolute left-3 top-2.5 text-neutral-400 text-sm">search</span>
+<input class="w-full bg-neutral-800 text-sm text-white rounded-lg pl-9 pr-4 py-2 border border-neutral-700 focus:border-primary focus:ring-1 focus:ring-primary outline-none placeholder-neutral-500 transition-all" placeholder="Search chats..." type="text"/>
+</div>
+</div>
+<!-- Chat List -->
+<div class="flex-1 overflow-y-auto">
+<!-- Pinned/Active -->
+<div class="px-3 pt-4 pb-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider">Active Coaching</div>
+<a class="block mx-2 mb-1 p-3 rounded-xl bg-neutral-800/50 border border-neutral-700/50 hover:bg-neutral-700 transition-colors relative group" href="#">
+<div class="flex gap-3">
+<div class="relative">
+<img alt="Coach Sarah Profile" class="w-12 h-12 rounded-full object-cover border-2 border-neutral-600 group-hover:border-primary transition-colors" data-alt="Portrait of fit woman coach in gym clothes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqIuVgWKXDA6JlHuRVrdfH1cFwfD7nzpEXu1nyayqupRCJkF4kxykZn5RZ6dFZhDwfECed7WcinQBVUGVBo_L8L4IpXytgg_8D27HOD2O-jIyXcztvrgm46n4jyPCGErxQ1qnRb_R6xDf8hH4XztFaPIHw9gM1V-mt5UndNgVq7dsgsVrla3Wk0jlMWFNvLdcMw4x8-NnCeInSGx5jmYu9mjkQrWaAqPJ_A4V2FlH1La5ntQtuU3vMsWvxGqNJJpblRxA0PmVMJ0IW"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-primary rounded-full border-2 border-neutral-800"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-semibold text-white truncate">Coach Sarah</h3>
+<span class="text-xs text-primary font-medium">Now</span>
+</div>
+<p class="text-sm text-neutral-300 truncate">Ready for form correction? I'm hopping on...</p>
+</div>
+</div>
+<div class="absolute left-0 top-3 bottom-3 w-1 bg-primary rounded-r-full"></div>
+</a>
+<!-- Other Chats -->
+<div class="px-3 pt-4 pb-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider">Recent</div>
+<a class="block mx-2 mb-1 p-3 rounded-xl hover:bg-neutral-800/50 transition-colors" href="#">
+<div class="flex gap-3">
+<div class="relative">
+<img alt="Nutritionist Mike Profile" class="w-12 h-12 rounded-full object-cover border-2 border-transparent" data-alt="Man in casual clothes holding an apple" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzGPQzkAUQ0Qsupkrnery_chbToaCUv7yd59gXRQEnV4AIU5R1cUxAEnjxMyY19UduyT5-rFCZ9WRRkZN9vgVTT5D0AsWjHWbyv1hsHG6VXxe8TeA2c_3PsUzMf7A3YL2bvnlXZYLmxWuLd91YANt-d-2GuEVUwm0Dqs-xGKZVnNaAcwq8IOQ_dQDMDZvjCZgThYx5NzgoI-oDFcgeOmpzrss3mgFu51aSlVWOcYklwq8SQ9Oe6POJpbzW58qe8zjZAGkuIx2NUcv8"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-neutral-500 rounded-full border-2 border-neutral-800"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-medium text-neutral-200 truncate">Nutritionist Mike</h3>
+<span class="text-xs text-neutral-500">2h ago</span>
+</div>
+<p class="text-sm text-neutral-500 truncate">Did you log lunch? The macros look...</p>
+</div>
+</div>
+</a>
+<a class="block mx-2 mb-1 p-3 rounded-xl hover:bg-neutral-800/50 transition-colors" href="#">
+<div class="flex gap-3">
+<div class="relative flex items-center justify-center w-12 h-12 rounded-full bg-neutral-700 text-neutral-300 border-2 border-transparent">
+<span class="material-icons">support_agent</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-medium text-neutral-200 truncate">FitMarket Support</h3>
+<span class="text-xs text-neutral-500">Yesterday</span>
+</div>
+<p class="text-sm text-neutral-500 truncate">Your order #4029 containing Protein...</p>
+</div>
+</div>
+</a>
+<a class="block mx-2 mb-1 p-3 rounded-xl hover:bg-neutral-800/50 transition-colors" href="#">
+<div class="flex gap-3">
+<div class="relative">
+<img alt="User Profile" class="w-12 h-12 rounded-full object-cover border-2 border-transparent" data-alt="Muscular man doing pushups in gym" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6PvfmbPDvo9Tr7xjivbZ00mfRrZ0Jue6GtiCu0ZEYVCZZshVwN5PAcrqi3pxRK4Po8mymshLhiRy1Fr42lYPCYENE0xihgsuXHlN5mr88tXVuDdU9gZLL-IDhR884XM5tOJVp5I34kmxMxqBkGqZX1AeiiiG496a3LgoQAFch8HEsXCYNy2YLXrdrezy2-pkCPQJWlpzkRNQQiufjZR-DxOQ_FKmFLMOkeyyU6QNlrM-xn_S-222ymBQ5_S5gzN3cRlTsP0x-XPNf"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-neutral-500 rounded-full border-2 border-neutral-800"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-medium text-neutral-200 truncate">Alex The Trainer</h3>
+<span class="text-xs text-neutral-500">3d ago</span>
+</div>
+<p class="text-sm text-neutral-500 truncate">Let's reschedule for Monday.</p>
+</div>
+</div>
+</a>
+</div>
+</aside>
+<!-- Main Chat Area -->
+<main class="flex-1 flex flex-col relative bg-neutral-900/30">
+<!-- Chat Header -->
+<header class="h-20 border-b border-neutral-700 flex items-center justify-between px-6 bg-background-dark/80 backdrop-blur-md sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Coach Sarah" class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of fit woman coach in gym clothes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnB9yiAg-2HmYx4C_2L5XrqpB0O-mH_Pyl0pIgRitG88uOESSb0xF7w1tbVu2g5ZI0_hme6g64TEVjMEnWXs1YCoSGTIPFKjPzojpv0rGoV2JDjcgXPysPveKZVxyEOfMfblSNS9VTEmJXfcFmIdVQiKg57ifaEOs6N6cQsOCdtDzHwvfNUsKgb0a-JUbNn_yqxP_8UfIMtuB-71eTNEkgwyzkLeQeeAQf3nc_Jq5qdQltmu-JPYWO6YRZ1XynEdMqHcT5DQE3aSIm"/>
+<div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-primary rounded-full border-2 border-background-dark"></div>
+</div>
+<div>
+<h1 class="text-lg font-bold text-white flex items-center gap-2">
+                            Coach Sarah
+                            <span class="px-2 py-0.5 rounded-full bg-neutral-800 text-primary text-[10px] uppercase font-bold tracking-wide border border-neutral-700">HIIT Specialist</span>
+</h1>
+<p class="text-xs text-primary/80 font-medium">Online • Responds instantly</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors">
+<span class="material-icons">search</span>
+</button>
+<button class="bg-primary hover:bg-primary/90 text-background-dark font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(19,236,91,0.2)] hover:shadow-[0_0_20px_rgba(19,236,91,0.4)]">
+<span class="material-icons text-xl">videocam</span>
+<span>Start Video Session</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors">
+<span class="material-icons">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Message Stream -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- Date Separator -->
+<div class="flex justify-center">
+<span class="bg-neutral-800 text-neutral-400 text-xs px-3 py-1 rounded-full border border-neutral-700">Today, Oct 24</span>
+</div>
+<!-- System Message -->
+<div class="flex justify-center">
+<div class="bg-neutral-800/50 border border-neutral-700/50 text-neutral-300 text-sm px-4 py-2 rounded-lg flex items-center gap-2">
+<span class="material-icons text-primary text-sm">event</span>
+                        Video session scheduled for today at 10:00 AM
+                    </div>
+</div>
+<!-- Message Received -->
+<div class="flex gap-4 max-w-3xl">
+<img alt="Coach Sarah" class="w-8 h-8 rounded-full object-cover mt-1" data-alt="Portrait of fit woman coach in gym clothes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQuH4nVjQgRKtPS0tVs64pxTcaEFoMkZbuemaVbeGrBd2ckcji3Hjsd5RFoWYfZuhj8hqiD1IgkzCh9epDsU4ebab-shA13CSqozjbLVKv1G8jgpLfbyAzN2XqjD5e-JAts8jIqQuaRQJVC5vrLZz9nNqOX6PaK9tn-vRYf4b_4EGJhirqn9etWL6zSUGzn_lFMDcnM5fr7_RgEKEs9M4NNfiNeeRg_kURodDaJJcewF7XpIQzEjfLDsPHZ4Fq7XKWSmPXQtelzGgq"/>
+<div class="flex flex-col gap-1">
+<div class="flex items-end gap-2">
+<span class="text-sm font-bold text-white">Coach Sarah</span>
+<span class="text-xs text-neutral-500">09:58 AM</span>
+</div>
+<div class="bg-neutral-800 text-neutral-200 p-3 rounded-2xl rounded-tl-none border border-neutral-700 shadow-sm">
+<p>Hey! Ready for form correction? Let's focus on your squat depth today. I noticed some valgus collapse in your last video upload.</p>
+</div>
+</div>
+</div>
+<!-- Message Sent -->
+<div class="flex gap-4 max-w-3xl ml-auto flex-row-reverse">
+<img alt="User" class="w-8 h-8 rounded-full object-cover mt-1" data-alt="Close up portrait of a young woman looking at camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-JS1lzD0BMER2xsy7HYcgmN7fr_6nEkw7b9An5Y_fMFde_IwIsyxPrLRqc4zWieNA5QRH8qKRy7pL1ohnQQnVQE-qXWfAjJ5ovE6seRBxIMONNYTnuAgXmJEl14GjMfOJccw0mWyI4fIBKo512-mSr95T5lhPcXQHxh9JkSyMoHCRyzKd9wYBWcOnlfcvRxSsX3CWcss4k5QI-NV8jc6C4rPnRvhHDaiOw5RhhWGd4gsScMu6lDeSVxB3AXOzlPOwPFvCB3bvvAxE"/>
+<div class="flex flex-col gap-1 items-end">
+<div class="flex items-end gap-2 flex-row-reverse">
+<span class="text-sm font-bold text-white">You</span>
+<span class="text-xs text-neutral-500">09:59 AM</span>
+</div>
+<div class="bg-primary/20 text-white p-3 rounded-2xl rounded-tr-none border border-primary/30 shadow-sm relative group">
+<p>Yeah, my knees felt a bit wobbly. Just setting up my mat now.</p>
+<div class="absolute -left-6 bottom-0 text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-icons text-xs">done_all</span>
+</div>
+</div>
+<div class="bg-primary/20 text-white p-3 rounded-2xl rounded-tr-none border border-primary/30 shadow-sm mt-1">
+<p>Ready when you are!</p>
+</div>
+</div>
+</div>
+<!-- Message Received with Attachment -->
+<div class="flex gap-4 max-w-3xl">
+<img alt="Coach Sarah" class="w-8 h-8 rounded-full object-cover mt-1" data-alt="Portrait of fit woman coach in gym clothes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKalmqJkka1ub6Ee8g_x0yL4ot7C3LU1cTdroYuu3mnbnGJbenGZ-Eu5jUmAxXf26787YL-3SkPs8tnzz0ONuo0RIqf4Qei1cqwJgMeG-A4DOhrKBX1ainrv4Qbvm3DEMfU4ayS8mylF0oMYojWaWMNo1j0whZBIhIt7E4L5OIqyQXxG3Ivm_rTR_4NBulKNKmDDDu3Sk_bIS5MH9RrNAEjKN7xaV_edNWaa7B_mr0_ogQDKebz-rEcomaun37mRIt1ynstefSasK0"/>
+<div class="flex flex-col gap-1">
+<div class="flex items-end gap-2">
+<span class="text-sm font-bold text-white">Coach Sarah</span>
+<span class="text-xs text-neutral-500">10:00 AM</span>
+</div>
+<div class="bg-neutral-800 text-neutral-200 p-3 rounded-2xl rounded-tl-none border border-neutral-700 shadow-sm">
+<p>Great. I'm hopping on video now. Also, here is the warmup routine I want you to follow before we lift heavy.</p>
+</div>
+<!-- File Attachment Card -->
+<div class="bg-neutral-800 rounded-xl p-3 border border-neutral-700 flex items-center gap-3 w-64 hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="w-10 h-10 bg-red-500/20 text-red-400 rounded-lg flex items-center justify-center">
+<span class="material-icons">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-medium text-white truncate group-hover:text-primary transition-colors">Leg_Day_Warmup.pdf</h4>
+<p class="text-xs text-neutral-500">2.4 MB • PDF</p>
+</div>
+<button class="w-8 h-8 rounded-full hover:bg-neutral-700 flex items-center justify-center text-neutral-400">
+<span class="material-icons text-sm">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex gap-4 max-w-3xl">
+<img alt="Coach Sarah" class="w-8 h-8 rounded-full object-cover mt-1 opacity-50" data-alt="Portrait of fit woman coach in gym clothes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcInUOlycgosIbMoQGvewFV4gZsEYvYQIOBf4GReKHPtfIpaDU6D-LS-qfb51mazSteo0KFBDZVdwIcnigZqU81rN96V5_1vvycSS87u-pyRtJkog2FBbliiiZzFveAD2fGJ7UquQv-JKI1ZJMpz_M3iuNM4UxOuU1-sijahjZHgNGg-3puuMC-th1JTOKFg7FjtixZ9AU7AGJjEARzWboqro-LYVDps_IsBHK0X7VpKE2iepeZT_tDk-uzevwux1B2fR7HaC3S6hl"/>
+<div class="bg-neutral-800 p-3 rounded-2xl rounded-tl-none border border-neutral-700 w-16 flex items-center justify-center gap-1">
+<div class="w-1.5 h-1.5 bg-neutral-500 rounded-full animate-bounce"></div>
+<div class="w-1.5 h-1.5 bg-neutral-500 rounded-full animate-bounce delay-75"></div>
+<div class="w-1.5 h-1.5 bg-neutral-500 rounded-full animate-bounce delay-150"></div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-6 bg-background-dark border-t border-neutral-700">
+<div class="relative flex items-end gap-3 bg-neutral-800/50 p-2 rounded-xl border border-neutral-700 focus-within:border-neutral-500 focus-within:ring-1 focus-within:ring-neutral-500 transition-all">
+<button class="p-2 text-neutral-400 hover:text-primary transition-colors rounded-lg hover:bg-neutral-700">
+<span class="material-icons">add_circle_outline</span>
+</button>
+<div class="flex-1 py-2">
+<input class="w-full bg-transparent border-none p-0 text-white placeholder-neutral-500 focus:ring-0" placeholder="Ask about your workout..." type="text"/>
+</div>
+<button class="p-2 text-neutral-400 hover:text-yellow-400 transition-colors rounded-lg hover:bg-neutral-700">
+<span class="material-icons">sentiment_satisfied_alt</span>
+</button>
+<button class="p-2 text-neutral-400 hover:text-white transition-colors rounded-lg hover:bg-neutral-700">
+<span class="material-icons">mic</span>
+</button>
+<button class="p-2 bg-primary text-background-dark rounded-lg hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+<span class="material-icons">send</span>
+</button>
+</div>
+<div class="text-center mt-2">
+<p class="text-[10px] text-neutral-500">AI analysis is active for nutrition related queries.</p>
+</div>
+</div>
+<!-- Video Call Modal (Overlay) -->
+<!-- Positioning this absolute to simulate an open modal/pip -->
+<div class="absolute right-6 top-24 w-80 bg-neutral-900 rounded-2xl shadow-2xl border border-neutral-700 overflow-hidden flex flex-col z-50 ring-1 ring-white/10">
+<div class="relative h-48 bg-neutral-800">
+<img alt="Coach Sarah on Video" class="w-full h-full object-cover opacity-80" data-alt="Woman doing stretches in a gym environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvWHgkR0hOLBVjHCQPmxWy25hIDYXKu1iIuERLqO0_l_ebKGi9wFBhve4mvZR2a96mckCjrGLPvARze2JZCBCZ84EAAejECHr6sj6BGxnNGHB79366Y6aE_m8uakCDHiSzvFOgqogx4Q6ZvppCZVUiH-Q1_t59liqoIwsgJts-Mjcw8wrk5eDknPUVel3kZb5j7wt84xxBfr41F31AZztMEjt7sJEZ855w127iimyXptIeqoJnBXugNBLaeUQkLv0Etv2u69BBirA_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-transparent"></div>
+<div class="absolute top-3 left-3 bg-red-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span> LIVE
+                    </div>
+<div class="absolute bottom-3 left-3">
+<p class="text-white font-bold text-sm text-shadow">Coach Sarah</p>
+<p class="text-xs text-neutral-300">Connecting...</p>
+</div>
+<!-- Self View (PIP) -->
+<div class="absolute bottom-3 right-3 w-20 h-28 bg-black rounded-lg border border-neutral-600 overflow-hidden shadow-lg">
+<img alt="My Camera" class="w-full h-full object-cover" data-alt="Close up portrait of a young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgb-3TE2fkdv_vzwASEgcluJFEhA0ptrLMF_MhogY_lCzSqO6zCPhuhkpEQO4YmHaMWTulQgm4F2tsTl71tI3F9rA5Ksyl3JCynKQaQSdPaD6SnBTMFN_B2c2oHJcqbCY0eSs1SF7fr-ylnsXBoEzZPD2trJsBAQXYUuLJafAglL2wZNxR54x5TBYg2qU51ct5_aDdp1ruaoL-V1kVoMd1swrpno2N7YAIxK8kUt0WYN3pTSnX0Uvf392R74_XaPTrKb_pJ9yAdOvq"/>
+</div>
+</div>
+<div class="p-4 bg-neutral-900 flex flex-col gap-4">
+<div class="flex justify-center gap-4">
+<button class="w-10 h-10 rounded-full bg-neutral-800 hover:bg-neutral-700 text-white flex items-center justify-center border border-neutral-700 transition-colors">
+<span class="material-icons text-lg">mic_off</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-neutral-800 hover:bg-neutral-700 text-white flex items-center justify-center border border-neutral-700 transition-colors">
+<span class="material-icons text-lg">videocam_off</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-red-500/20 hover:bg-red-500/30 text-red-500 flex items-center justify-center border border-red-500/30 transition-colors">
+<span class="material-icons text-lg">call_end</span>
+</button>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold py-2 rounded-lg text-sm transition-colors">
+                        Join Session
+                    </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>
